@@ -671,7 +671,7 @@ if st.sidebar.button('Run'):
         # Combine into comparison DataFrame
         comparison_df = pd.DataFrame({
             "Long Only": long_avg,
-            "Relaxed Constraint": rc_avg})
+            "Relaxed Constraint": rc_avg}).astype(object)
 
         # Format output
         for row in comparison_df.index:
@@ -736,7 +736,7 @@ if st.sidebar.button('Run'):
     for label, start_date in durations.items():
         filtered = stats_data[stats_data.index >= start_date]
 
-        summary = calculate_stats(filtered)
+        summary = calculate_stats(filtered).astype(object)
 
         # Format the relevant columns
         for row in summary.index:
