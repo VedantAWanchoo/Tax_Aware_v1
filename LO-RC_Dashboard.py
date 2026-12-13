@@ -750,7 +750,7 @@ if st.sidebar.button('Run'):
 
 
     # Calendar year returns
-    calendar_returns = stats_data.resample('Y').apply(lambda x: (1 + x).prod() - 1)
+    calendar_returns = stats_data.resample('YE').apply(lambda x: (1 + x).prod() - 1)
     calendar_returns.index = calendar_returns.index.year
     calendar_returns_df = calendar_returns
     calendar_returns_df = (calendar_returns * 100).round(1).astype(str) + '%'
